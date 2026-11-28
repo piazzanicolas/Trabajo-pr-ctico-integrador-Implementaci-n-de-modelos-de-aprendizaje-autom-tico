@@ -4,7 +4,8 @@ El entrenamiento y el preprocesamiento pertenecen al paquete MLflow, no a esta a
 Para ejecutarla: streamlit run app.py
 """
 
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from time import perf_counter
 import csv
@@ -107,10 +108,10 @@ def guardar_bitacora(entradas: pd.DataFrame, predicciones, tiempos, modalidad: s
         escritor = csv.writer(archivo)
         if not existe:
             escritor.writerow([
-                "fecha_hora_utc", "version_modelo", "modalidad", "resumen_entrada",
+                "fecha_hora_argentina", "version_modelo", "modalidad", "resumen_entrada",
                 "prediccion", "tiempo_ejecucion_ms",
             ])
-        marca_temporal = datetime.now(timezone.utc).isoformat()
+        marca_temporal = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).isoformat()
         for (_, fila), prediccion, tiempo_ms in zip(entradas.iterrows(), predicciones, tiempos):
             # Resumen no identificable: solo cantidad de variables y ceros presentes.
             resumen = json.dumps({
@@ -184,10 +185,25 @@ with pestana_individual:
         valores = {}
         for i, columna in enumerate(COLUMNAS):
             with (columna_izquierda if i % 2 == 0 else columna_derecha):
+        
+                if columna == "DiabetesPedigreeFunction":
+                    formato = "%.3f"
+                    paso = 0.001
+        
+                elif columna == "BMI":
+                    formato = "%.1f"
+                    paso = 0.1
+        
+                else:
+                    formato = "%.0f"
+                    paso = 1.0
+        
                 valores[columna] = st.number_input(
-                    ETIQUETAS[columna], min_value=0.0,
-                    value=EJEMPLO[columna], step=1.0 if columna in ("Pregnancies", "Age") else 0.1,
-                    format="%.0f" if columna in ("Pregnancies", "Age") else "%.3f",
+                    ETIQUETAS[columna],
+                    min_value=0.0,
+                    value=EJEMPLO[columna],
+                    step=paso,
+                    format=formato,
                 )
         enviar = st.form_submit_button("Predecir", type="primary")
 
@@ -246,7 +262,7 @@ with pestana_lotes:
 with pestana_bitacora:
     st.subheader("Bitácora de predicciones")
     st.write(
-        "Cada predicción genera un registro con fecha y hora UTC, versión del modelo, "
+        "Cada predicción genera un registro con fecha y hora de Argentina, versión del modelo, "
         "modalidad, resumen de entrada, clase predicha y tiempo de ejecución. "
         "No se guardan los valores médicos completos."
     )
