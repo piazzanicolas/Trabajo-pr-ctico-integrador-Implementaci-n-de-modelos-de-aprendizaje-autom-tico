@@ -14,10 +14,14 @@ flavors:
     sklearn_version: 1.6.1
     skops_trusted_types: null
 is_signature_from_type_hint: false
+metadata:
+  metrica_seleccion: F2
+  proyecto: TFI_Diabetes
+  version: 1.0.0
 mlflow_version: 3.18.0
 model_id: null
-model_size_bytes: 492477
-model_uuid: 1bb6eb92aaf04ff593c44f407b0ed0ef
+model_size_bytes: 492466
+model_uuid: dccff885e3384e589db065be79cae2bf
 prompts: null
 saved_input_example_info:
   artifact_path: input_example.json
@@ -34,4 +38,4 @@ signature:
   outputs: '[{"type": "long", "required": true}]'
   params: null
 type_hint_from_example: false
-utc_time_created: '2026-11-25 23:15:38.990602'
+utc_time_created: '2026-11-28 20:29:47.632269'
