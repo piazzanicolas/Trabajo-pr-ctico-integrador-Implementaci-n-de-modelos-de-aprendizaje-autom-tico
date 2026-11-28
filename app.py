@@ -8,7 +8,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 import csv
-import io
 import json
 
 import mlflow.pyfunc
@@ -173,7 +172,9 @@ except Exception as error:
     st.info("Verificá que la carpeta model/ contenga MLmodel y sus archivos asociados.")
     st.stop()
 
-pestana_individual, pestana_lotes = st.tabs(["Predicción individual", "Predicción por lotes (CSV)"])
+pestana_individual, pestana_lotes, pestana_bitacora = st.tabs(
+    ["Predicción individual", "Predicción por lotes (CSV)", "Bitácora"]
+)
 
 with pestana_individual:
     st.subheader("Ingresar un caso")
@@ -240,3 +241,36 @@ with pestana_lotes:
             st.error(f"No se pudo procesar el CSV: {error}")
         except Exception as error:
             st.error(f"Error al generar predicciones: {error}")
+
+
+with pestana_bitacora:
+    st.subheader("Bitácora de predicciones")
+    st.write(
+        "Cada predicción genera un registro con fecha y hora UTC, versión del modelo, "
+        "modalidad, resumen de entrada, clase predicha y tiempo de ejecución. "
+        "No se guardan los valores médicos completos."
+    )
+    st.caption(
+        "Los registros se guardan en el sistema de archivos de la instancia. "
+        "En Streamlit Community Cloud pueden desaparecer al reiniciar o redesplegar la app. "
+        "Descargá el CSV para conservarlos como evidencia del trabajo."
+    )
+    if not RUTA_BITACORA.is_file():
+        st.info("Todavía no hay registros. Realizá una predicción individual o por lotes.")
+    else:
+        try:
+            bitacora = pd.read_csv(RUTA_BITACORA, keep_default_na=False)
+            if bitacora.empty:
+                st.info("La bitácora existe, pero todavía no contiene predicciones.")
+            else:
+                st.metric("Predicciones registradas en esta instancia", len(bitacora))
+                st.dataframe(bitacora.iloc[::-1], use_container_width=True, hide_index=True)
+                st.download_button(
+                    "Descargar bitácora CSV",
+                    data=RUTA_BITACORA.read_bytes(),
+                    file_name="bitacora_predicciones_diabetes.csv",
+                    mime="text/csv",
+                    key="descargar_bitacora",
+                )
+        except (OSError, pd.errors.ParserError) as error:
+            st.error(f"No se pudo leer la bitácora: {error}")
