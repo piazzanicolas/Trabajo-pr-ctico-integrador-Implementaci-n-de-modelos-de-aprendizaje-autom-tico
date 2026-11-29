@@ -100,8 +100,3 @@ Para ejecutar la aplicación localmente:
 
 También se puede acceder directamente a la aplicación publicada mediante el enlace anterior.
 
-## Consideraciones finales
-
-El proyecto tiene una finalidad exclusivamente académica. Los resultados se obtuvieron utilizando un conjunto de datos público y una simulación de producción, por lo que no permiten garantizar el desempeño del modelo en pacientes de un centro de salud real.
-
-Las predicciones no deben interpretarse como diagnósticos clínicos.
