@@ -84,7 +84,7 @@ https://diabetes-imaa-2026-v2.streamlit.app/
 |---|---|
 | `archive.zip` | Conjunto de datos utilizado |
 | `model/` | Modelo guardado y archivos generados mediante MLflow |
-| `tfi_diabetes.py` | Código Python incluido en el repositorio |
+| `app.py` | Código Python incluido en el repositorio |
 | `requirements.txt` | Dependencias necesarias para la ejecución |
 | `README.md` | Descripción y documentación del proyecto |
 
@@ -94,7 +94,7 @@ Para ejecutar la aplicación localmente:
 
 1. Descargar o clonar este repositorio.
 2. Instalar las dependencias ejecutando `pip install -r requirements.txt`.
-3. Ejecutar `streamlit run tfi_diabetes.py`.
+3. Ejecutar `streamlit run app.py`.
 4. Abrir la dirección local proporcionada por Streamlit.
 
 También se puede acceder directamente a la aplicación publicada mediante el enlace anterior.
