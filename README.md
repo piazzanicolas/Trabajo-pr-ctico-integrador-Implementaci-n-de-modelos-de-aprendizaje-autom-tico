@@ -82,9 +82,10 @@ https://diabetes-imaa-2026-v2.streamlit.app/
 
 | Archivo o carpeta | Descripción |
 |---|---|
+| `app.py` | Código Python para la aplicación StreamLit |
 | `archive.zip` | Conjunto de datos utilizado |
 | `model/` | Modelo guardado y archivos generados mediante MLflow |
-| `app.py` | Código Python incluido en el repositorio |
+| `TFI_Diabetes.ipynb` | Notebook de trabajo |
 | `requirements.txt` | Dependencias necesarias para la ejecución |
 | `README.md` | Descripción y documentación del proyecto |
 
