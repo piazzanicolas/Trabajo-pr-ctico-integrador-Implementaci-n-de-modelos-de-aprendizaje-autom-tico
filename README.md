@@ -15,7 +15,7 @@ El modelo no reemplaza el diagnóstico médico.
 
 ## Conjunto de datos
 
-Se utiliza el conjunto de datos *Pima Indians Diabetes*, que contiene 768 observaciones, ocho variables predictoras y una variable objetivo (`Outcome`).
+Se utiliza el conjunto de datos *Pima Indians Diabetes* (https://www.kaggle.com/datasets/gyanashish/healthcare-diabetes), que contiene 768 observaciones, ocho variables predictoras y una variable objetivo (`Outcome`).
 
 Entre las variables se encuentran la glucosa, presión arterial, insulina, índice de masa corporal, edad y antecedentes familiares de diabetes.
 
@@ -34,7 +34,11 @@ El trabajo se desarrolló mediante las siguientes etapas:
 
 ## Modelo seleccionado
 
-Se seleccionó un modelo **Random Forest**, utilizando imputación por mediana para los valores faltantes y un pipeline de preprocesamiento.
+Se seleccionó un modelo Random Forest con la preparación A, que utiliza las ocho variables predictoras. El preprocesamiento incluye la conversión de ceros potencialmente inválidos en valores faltantes, la imputación mediante la mediana y la estandarización de las variables.
+
+El modelo fue seleccionado mediante validación cruzada estratificada y optimización de hiperparámetros con GridSearchCV, utilizando F2 como métrica principal para priorizar la detección de casos positivos.
+
+El pipeline completo se guardó mediante MLflow, identificado como versión 1.0.0.
 
 Los principales resultados fueron:
 
@@ -71,12 +75,27 @@ Estos resultados son coherentes con el problema planteado, aunque el modelo pres
 
 ## Aplicación web
 
-Se desarrolló una aplicación con Streamlit para utilizar el modelo y obtener predicciones a partir de los datos ingresados.
+Se desarrolló una aplicación utilizando Streamlit que permite ejecutar el modelo guardado mediante MLflow sin necesidad de volver a entrenarlo.
 
-La aplicación también incorpora una bitácora para registrar las predicciones realizadas.
+La aplicación dispone de dos modalidades de uso:
 
-**Aplicación publicada:**  
-https://diabetes-imaa-2026-v2.streamlit.app/
+- Predicción individual: permite ingresar manualmente los ocho predictores mediante un formulario y obtener la clasificación estimada por el modelo.
+- Predicción por lotes: permite cargar un archivo CSV con múltiples registros, generar las predicciones correspondientes y descargar los resultados en un nuevo archivo CSV.
+
+Además, incorpora una bitácora de predicciones que registra:
+
+- Fecha y hora de ejecución.
+- Versión del modelo utilizado.
+- Modalidad de predicción.
+- Resumen de los datos de entrada.
+- Clasificación obtenida.
+- Tiempo de ejecución.
+
+La bitácora puede visualizarse y descargarse en formato CSV.
+
+Los registros se almacenan localmente en el entorno de ejecución de Streamlit, por lo que su conservación no está garantizada después de reinicios de la aplicación.
+
+Aplicación publicada: https://diabetes-imaa-2026-v2.streamlit.app/
 
 ## Estructura del repositorio
 
