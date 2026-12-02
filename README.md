@@ -1,8 +1,8 @@
-# Trabajo Práctico Integrador — Predicción de diabetes
+# Trabajo Práctico Integrador: Predicción de diabetes
 
 **Materia:** Implementación de Modelos de Aprendizaje Automático  
 **Especialización:** Métodos Cuantitativos para la Gestión y Análisis de Datos en Organizaciones  
-**Universidad:** Facultad de Ciencias Económicas — Universidad de Buenos Aires  
+**Universidad:** Facultad de Ciencias Económicas - Universidad de Buenos Aires  
 **Año:** 2026
 
 ## Descripción del proyecto
