@@ -3,8 +3,11 @@
 **Materia:** Implementación de Modelos de Aprendizaje Automático  
 **Especialización:** Métodos Cuantitativos para la Gestión y Análisis de Datos en Organizaciones  
 **Universidad:** Facultad de Ciencias Económicas - Universidad de Buenos Aires
+
 **Docente:** Juana Maria Lopez
+
 **Estudiantes:** Kuczek Lucio Iván, Marenda Franco Julián, Oberti Nicolás, Piazza Nicolás, Restrepo Ivan Esteban Felipe
+
 **Año:** 2026
 
 ## Descripción del proyecto
