@@ -2,7 +2,9 @@
 
 **Materia:** Implementación de Modelos de Aprendizaje Automático  
 **Especialización:** Métodos Cuantitativos para la Gestión y Análisis de Datos en Organizaciones  
-**Universidad:** Facultad de Ciencias Económicas - Universidad de Buenos Aires  
+**Universidad:** Facultad de Ciencias Económicas - Universidad de Buenos Aires
+**Docente:** Juana Maria Lopez
+**Estudiantes:** Kuczek Lucio Iván, Marenda Franco Julián, Oberti Nicolás, Piazza Nicolás, Restrepo Ivan Esteban Felipe
 **Año:** 2026
 
 ## Descripción del proyecto
@@ -10,8 +12,6 @@
 Este proyecto consiste en el desarrollo de un modelo de aprendizaje automático para predecir la presencia de diabetes a partir de distintas características de los pacientes.
 
 Se plantea su implementación en un centro de salud ficticio, donde podría utilizarse como herramienta de apoyo para identificar pacientes que requieran una evaluación adicional.
-
-El modelo no reemplaza el diagnóstico médico.
 
 ## Conjunto de datos
 
